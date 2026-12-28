@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud infrastructure | Buyer research priorities</title>
+<style>
+:root { --ink:#102d38;--muted:#506a72;--green:#006953;--fog:#eef3f1;--rule:#d5e1df;--blue:#1c6084;--amber:#8a4c08 }
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1200px,93%);margin:auto}
+header{background:#102d38;color:#fff}
+header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header>div{padding:15px 0}
+.brand{display:flex;align-items:center;gap:11px;color:#ccede5}
+.brand svg{width:35px}
+.kicker,.brand,th,.cap{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}
+.cap{color:var(--muted);letter-spacing:1px}
+button,select,input{cursor:pointer;font:inherit;accent-color:var(--green)}
+button,select{border:1px solid #b2c8c6;background:white;padding:8px 12px;border-radius:8px;color:var(--ink);font-weight:600;font-size:14px}
+button:hover,select:hover{border-color:#006953;background:#eff8f5}
+:focus-visible{outline:3px solid #c27512;outline-offset:3px}
+header button{background:#c2edd9;color:#103a34;border:none;display:flex;align-items:center;gap:8px}
+header button:hover{background:#fff}
+main{padding-top:22px}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2}
+h1{font-size:clamp(26px,3vw,39px);margin:4px 0 9px}
+h2{font-size:23px}h3{font-size:19px}
+small,.muted,footer{color:var(--muted);font-size:13px}
+.kicker,.textlink,a{color:var(--green)}
+a{text-underline-offset:3px}
+main>.flex{margin:2px 0 18px}
+#context{display:flex;align-items:center;gap:8px}
+#context label{display:grid;gap:4px}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px}
+section,aside{background:white;border:1px solid var(--rule);border-radius:16px;min-width:0;overflow:hidden}
+aside{padding:20px}
+aside>label{display:block;font-weight:600;font-size:14px;margin-top:18px}
+aside select{margin-top:6px;width:100%}
+input[type=range]{display:block;width:100%;margin:10px 0 0}
+output{color:var(--green);font-size:16px}
+.toggle{display:flex;align-items:start;gap:8px;line-height:1.42}
+.toggle input{margin:2px 0 0;width:17px;height:17px;flex-shrink:0}
+aside .muted{padding-top:15px;margin-top:16px;border-top:1px solid var(--rule)}
+.textlink{padding:0;border:none;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.signal{background:#e0f3e9;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:19px 24px;align-items:center}
+.signal.empty{background:#fff0dd}
+.signal .mark{color:#fff;background:#006953;width:45px;height:45px;display:grid;place-items:center;border-radius:50%;font-size:26px}
+.signal.empty .mark{background:#875213}
+.signal h2{margin:1px 0 4px;font-size:clamp(24px,2.4vw,30px)}
+.signal p{font-size:14px}
+.chart{padding:18px 24px}
+.key,.swatch,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.key,.swatch{font-size:12px;color:#435e65}
+.swatch{gap:6px}
+.swatch:before{content:"";display:inline-block;width:13px;height:8px;background:var(--blue);border-radius:2px}
+.swatch.gp:before,.fill.gp{background:#168169}
+.axis,.pair{display:grid;grid-template-columns:147px minmax(0,1fr) 58px 112px;align-items:center;column-gap:13px}
+.axis{margin-top:14px;font-size:11px;color:var(--muted)}
+.ticks{display:flex;justify-content:space-between}
+.pair{padding:13px 0;border-bottom:1px solid #e3eae9}
+.pair:last-child{border:0}
+.company{font-size:16px;font-weight:720;line-height:1.25}
+.company small{display:block;color:#526b71;font-weight:500;font-size:12px;margin-top:4px}
+.plot,.values{display:grid;gap:9px}
+.plot{background:repeating-linear-gradient(to right,#dfe8e6 0,#dfe8e6 1px,transparent 1px,transparent 25%);border-right:1px solid var(--rule);padding:3px 0}
+.fill{height:12px;border-radius:0 3px 3px 0;background:var(--blue)}
+.values{gap:4px;line-height:1.25;font-size:13px;font-weight:650;text-align:right}
+.flag{font-size:12px;color:var(--muted);text-align:right;font-weight:650}
+.flag b{display:inline-block;background:#dff3e8;color:var(--green);padding:4px 9px;border-radius:20px}
+.fail{color:var(--amber)}
+.detail{padding:22px 24px;margin-top:16px}
+.detail>p{margin:7px 0 14px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+th{color:var(--muted);font-size:10px;letter-spacing:.8px;vertical-align:bottom;background:#f3f7f6}
+th,td{padding:11px 12px;border-bottom:1px solid #e1e9e7}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:650}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.read{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin-top:22px}
+.read>div{border-radius:12px;background:#f4f8f7;padding:18px}
+.read p{font-size:14px;margin-top:9px}.read p:last-child{margin-bottom:0}
+.read h3{margin-top:5px}
+details{border-top:1px solid var(--rule);padding:17px 0 0;margin-top:18px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:12px 0 0;overflow-wrap:anywhere}
+.sources{display:grid;gap:8px;margin-top:13px}
+.sources a{font-size:13px}
+footer{padding:23px 0 40px;display:flex;gap:20px;justify-content:space-between}
+footer p{max-width:800px}
+@media(max-width:1080px){
+.layout{grid-template-columns:239px minmax(0,1fr)}
+.axis,.pair{grid-template-columns:125px minmax(0,1fr) 55px 95px;column-gap:9px}
+.detail,.chart{padding:18px}
+th,td{padding:10px 6px}
+.chart>.flex{display:grid;gap:5px}
+h1{font-size:30px}
+}
+@media(max-width:900px){
+main>.flex,.detail>.flex{align-items:start;flex-direction:column}
+.layout{display:flex;flex-direction:column}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+aside>.flex{grid-column:1/-1}
+aside>label{margin:0}
+aside .muted{display:none}
+.read{grid-template-columns:1fr;gap:12px}
+header .muted{display:none}
+}
+@media(max-width:780px){
+thead{display:none}table,tbody{display:block}
+tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 15px;border-bottom:1px solid var(--rule);padding:9px 0}
+tr:last-child{border:0}
+td{display:flex;justify-content:space-between;padding:3px 0;border:none;gap:5px}
+td:first-child{grid-column:1/-1;font-size:16px}
+td:before{content:attr(data-label);color:var(--muted);font-size:12px}
+td:first-child:before{display:none}
+}
+@media(max-width:600px){
+header>div{padding:11px 0}
+.brand{font-size:10px;letter-spacing:1px;gap:7px}
+.brand svg{width:27px}
+h1{font-size:26px}
+main{padding-top:16px}
+main>.flex{margin-bottom:13px}
+aside{padding:15px;gap:13px}
+aside>label,.toggle,button,select{font-size:13px}
+aside>label:nth-of-type(1){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+aside select{width:auto;margin-top:0}
+.toggle{grid-column:1/-1}
+aside>label .flex{gap:3px;font-size:12px;flex-wrap:wrap}
+output{font-size:14px}
+.signal{padding:16px;display:block}
+.signal .mark{display:none}
+.signal p{font-size:13px}
+.chart,.detail{padding:16px}
+.axis{display:none}
+.pair{grid-template-columns:minmax(0,1fr) 57px;gap:9px}
+.company,.flag{grid-row:1;grid-column:1/-1}
+.company{font-size:15px}
+.company small{display:inline;margin-left:8px}
+.flag{justify-self:end;font-size:11px;max-width:105px}
+.plot{grid-column:1;grid-row:2}
+.values{grid-column:2;grid-row:2}
+h2{font-size:21px}
+.tabs{gap:6px}
+.tabs button{padding:8px 9px;font-size:12px}
+td{flex-direction:column;text-align:left;gap:0}
+.read>div{padding:14px}
+footer{display:block}
+footer a{display:inline-block;margin-top:10px}
+}
+@media(max-width:370px){.company small{display:none}.brand svg{display:none}.tabs{gap:3px}.tabs button{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M3 32V16H12V32Z M16 32V8H25V32Z M29 32V2H38V32Z" fill="#7edad1"/><path d="M2 23L18 18L26 20L39 11" fill="none" stroke="#102d38" stroke-width="4"/></svg>Market intelligence</div>
+<button type="button" id="export"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10M4 7l4 4 4-4M2 11v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Export CSV</button>
+</div></header>
+<main>
+<div class="flex">
+<div><div class="kicker">Cloud infrastructure &nbsp; / &nbsp; 2026</div>
+<h1>Which platform should we study first?</h1>
+<p class="muted">Buyer interviews · Three public companies · US GAAP · USD millions</p></div>
+<div id="context">
+<label><span class="cap">Period</span><select id="quarter"><option value="1">Q1 2026</option><option value="2">Q2 2026</option><option value="3" selected>Q3 2026</option></select></label>
+<label><span class="cap">Window</span><select id="basis"><option value="quarter">Quarter only</option><option value="ytd">Year to date</option></select></label>
+</div>
+</div>
+<div class="layout">
+<aside>
+<div class="flex"><h3>Research criteria</h3><button type="button" id="reset" class="textlink">Reset</button></div>
+<label>Rank by<select id="priority"><option value="revenue">Revenue growth</option><option value="gross">Gross profit growth</option></select></label>
+<label><span class="flex">Min. gross margin <output id="gm" for="gross"></output></span><input type="range" id="gross" min="45" max="85" value="65" aria-label="Minimum gross margin percent"></label>
+<label><span class="flex">Min. cash margin <output id="cm" for="cash"></output></span><input type="range" id="cash" min="0" max="55" value="20" aria-label="Minimum operating cash margin percent"></label>
+<label class="toggle"><input type="checkbox" id="profitable">Require nonnegative operating income</label>
+<p class="muted">Both sliders set minimums. Cash margin uses operating cash flow divided by revenue. The thresholds are planning assumptions.</p>
+</aside>
+<section aria-label="Priorities">
+<div id="signal" class="signal" aria-live="polite"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27"><path d="M4 20L19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div><div class="cap" id="periodLabel"></div><h2 id="winner"></h2><p id="rationale"></p></div></div>
+<div class="chart">
+<div class="flex"><h3>Growth vs. last year</h3><div class="key"><span class="swatch">Revenue</span><span class="swatch gp">Gross profit</span></div></div>
+<div class="axis"><span>Company</span><div class="ticks"><span>0%</span><span>10</span><span>20</span><span>30</span><span>40%</span></div><span></span><span style="text-align:right">Criteria</span></div>
+<div id="bars"></div>
+<div class="muted" id="summary"></div>
+</div>
+</section>
+</div>
+<section class="detail">
+<h2>Economics behind the ranking</h2>
+<p class="muted">Revenue and cash flow in USD millions. All margins and selling expense use revenue as the denominator. The gross margin change is in percentage points.</p>
+<table><thead><tr><th>Company</th><th>Revenue</th><th>Gross margin</th><th>Change</th><th>Operating<br>cash flow</th><th>Cash margin</th><th>Operating<br>margin</th><th>Sales &amp;<br>marketing</th></tr></thead><tbody id="metrics"></tbody></table>
+</section>
+<section class="detail">
+<div class="flex"><h2>Trace the figures</h2><div id="tabs" class="tabs" role="group" aria-label="Review filings for a company"></div></div>
+<div class="read" id="audit"></div>
+<p id="discussion" style="margin-top:17px;font-size:14px"></p>
+<details id="source"><summary>Open filings and XBRL definitions</summary><div id="citations"></div></details>
+</section>
+</main>
+<footer><p>SEC CompanyFacts · Retrieved __STAMP__. Consolidated results combine different services and buyer groups. Cash collection timing can move the quarterly comparison. These figures support research planning only.</p><a href="https://github.com/Galilio1208/saas-market-intelligence" target="_blank" rel="noopener">Methods and data</a></footer>
+<script>
+const dataset=__DATA__;
+</script>
+<script>
+__LOGIC__
+</script>
+</body>
+</html>

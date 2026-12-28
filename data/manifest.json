@@ -1,0 +1,25 @@
+{
+  "period_end": "2026-09-30",
+  "as_of": "2026-12-28",
+  "sources": {
+    "Cloudflare": {
+      "entity": "Cloudflare, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+      "retrieved_utc": "2026-12-28T22:31:30+00:00",
+      "source_sha256": "133dc2f16d0c041aed84439f6f5569235b26a75006c02a74aa8cd2d891994fc0"
+    },
+    "Datadog": {
+      "entity": "Datadog, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001561550.json",
+      "retrieved_utc": "2026-12-28T22:31:37+00:00",
+      "source_sha256": "fb081a2414449772b46ce0ff959acb927a0945b160f2b100b567a32b811583d9"
+    },
+    "DigitalOcean": {
+      "entity": "DigitalOcean Holdings, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001582961.json",
+      "retrieved_utc": "2026-12-28T22:31:38+00:00",
+      "source_sha256": "e75a6e08732984a401e69357ac396a3590e0dce9607de09cc8cca77f68efa50a"
+    }
+  },
+  "facts_sha256": "f04343be7a23abe2f2cf598b5e9a15583bfddefcfb4b65d97d0669208296b850"
+}
